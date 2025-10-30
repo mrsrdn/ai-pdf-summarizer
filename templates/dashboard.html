@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h2>PDF Yükle ve Özet Çıkar</h2>
+
+  <form method="post" enctype="multipart/form-data">
+    <input type="file" name="pdf" accept="application/pdf" required />
+    <button class="btn" type="submit">Özetle</button>
+  </form>
+
+  {% if error %}
+    <p class="error">{{ error }}</p>
+  {% endif %}
+
+  {% if result %}
+    <h3>Özet</h3>
+    <pre class="summary">{{ result }}</pre>
+  {% endif %}
+{% endblock %}

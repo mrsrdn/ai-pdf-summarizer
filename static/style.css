@@ -1,0 +1,195 @@
+:root {
+  --bg: #0b1220;
+  --surface: #0f172a;
+  --surface2: rgba(15, 23, 42, 0.55);
+  --stroke: rgba(148, 163, 184, 0.12);
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --accent: #38bdf8;
+  --accent-soft: rgba(56, 189, 248, 0.15);
+  --danger: #f43f5e;
+  --radius-lg: 16px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(circle at top, #111827 0%, #020617 55%, #000 100%);
+  color: var(--text);
+  font: 15px/1.5 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  min-height: 100vh;
+}
+
+/* Üst bar */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 18px;
+  background: rgba(2, 6, 23, 0.65);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+}
+
+.nav a {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 500;
+  padding: 6px 10px;
+  border-radius: 10px;
+  transition: 0.15s ease;
+}
+
+.nav a:hover {
+  background: rgba(148, 163, 184, 0.08);
+}
+
+.credits {
+  margin-left: auto;
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 13px;
+  background: rgba(15, 118, 178, 0.05);
+  border: 1px solid rgba(56, 189, 248, 0.16);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+/* Sayfa içerik alanı */
+.wrap {
+  max-width: 980px;
+  margin: 32px auto 60px;
+  padding: 0 16px;
+}
+
+/* Kart görünümü */
+.card {
+  background: rgba(15, 23, 42, 0.45);
+  border: 1px solid rgba(148, 163, 184, 0.03);
+  border-radius: 18px;
+  padding: 18px 20px 20px;
+  box-shadow: 0 18px 45px rgba(15, 23, 42, 0.24);
+  backdrop-filter: blur(12px);
+}
+
+/* Başlıklar */
+h1, h2, h3 {
+  letter-spacing: -0.02em;
+}
+
+h1 {
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+p {
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+
+/* Butonlar */
+.btn {
+  background: linear-gradient(135deg, #38bdf8 0%, #0ea5e9 45%, #0891b2 100%);
+  color: #020617;
+  padding: 9px 14px;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.1s ease, filter 0.1s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.btn:hover {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+}
+
+button.btn {
+  width: auto;
+}
+
+/* Form alanları */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+input[type="file"],
+input[type="email"],
+input[type="password"],
+input[type="text"] {
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.15);
+  background: rgba(15, 23, 42, 0.35);
+  color: var(--text);
+  width: 100%;
+  transition: border 0.15s ease, box-shadow 0.15s ease;
+}
+
+input:focus {
+  outline: none;
+  border: 1px solid rgba(56, 189, 248, 0.6);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.09);
+}
+
+label {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: -4px;
+}
+
+/* Hata mesajı */
+.error {
+  background: rgba(244, 63, 94, 0.12);
+  border: 1px solid rgba(244, 63, 94, 0.3);
+  color: #fecdd3;
+  font-weight: 500;
+  padding: 8px 10px;
+  border-radius: 12px;
+}
+
+/* Özet kutusu */
+.summary {
+  white-space: pre-wrap;
+  background: radial-gradient(circle at top, rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.25));
+  border: 1px solid rgba(148, 163, 184, 0.05);
+  padding: 14px 14px 16px;
+  border-radius: 14px;
+  margin-top: 12px;
+  line-height: 1.6;
+  font-size: 14px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.01);
+}
+
+/* Küçük yardımcı sınıflar */
+.text-muted {
+  color: var(--muted);
+}
+.mt-2 { margin-top: 8px; }
+.mt-3 { margin-top: 12px; }
+.mb-2 { margin-bottom: 8px; }
+
+/* Responsive */
+@media (max-width: 700px) {
+  .nav {
+    gap: 8px;
+  }
+  .wrap {
+    margin-top: 20px;
+  }
+  h1 {
+    font-size: 26px;
+  }
+}

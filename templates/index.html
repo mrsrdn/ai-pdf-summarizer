@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h1>AI PDF Özetleyici</h1>
+  <p>
+    PDF dosyalarını saniyeler içinde özetle.  
+    Zaman kazan, verimli çalış. Başlangıçta ücretsiz kredinle hemen dene!
+  </p>
+
+  {% if not current_user.is_authenticated %}
+    <a class="btn" href="/signup">Ücretsiz Başla</a>
+  {% else %}
+    <a class="btn" href="/dashboard">Panele Git</a>
+  {% endif %}
+{% endblock %}

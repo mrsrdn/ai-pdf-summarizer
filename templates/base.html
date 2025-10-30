@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI PDF Özetleyici</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <nav class="nav">
+    <a href="/">Ana Sayfa</a>
+    {% if current_user.is_authenticated %}
+      <a href="/dashboard">Panel</a>
+      <span class="credits">Kredi: {{ current_user.credits }}</span>
+      <a href="/logout">Çıkış</a>
+    {% else %}
+      <a href="/login">Giriş</a>
+      <a href="/signup" class="btn">Kayıt Ol</a>
+    {% endif %}
+  </nav>
+  <main class="wrap">
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>
